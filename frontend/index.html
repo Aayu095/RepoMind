@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepoMind — Turn any GitHub repo into an AI agent</title>
+  <meta name="description" content="Paste any GitHub repository URL and get a live AI expert agent in 60 seconds. Powered by gitagent, gitclaw, and GitHub Models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-bg"></div>
+      <div class="container">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <span class="logo-text">RepoMind</span>
+          <span class="logo-badge">gitagent powered</span>
+        </div>
+        <h1 class="hero-title">
+          Turn any GitHub repo into<br />
+          <span class="gradient-text">an expert AI agent</span>
+        </h1>
+        <p class="hero-subtitle">
+          Paste a repository URL → RepoMind reads the code, understands the architecture,<br />
+          and deploys a live AI expert using the <strong>gitagent standard</strong> — in 60 seconds.
+        </p>
+
+        <!-- URL Input -->
+        <div class="input-section" id="inputSection">
+          <form class="url-form" id="urlForm">
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </span>
+              <input
+                id="repoUrl"
+                type="text"
+                class="url-input"
+                placeholder="https://github.com/owner/repository"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="submit" class="submit-btn" id="submitBtn">
+                <span class="btn-text">Generate Agent</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="demo-chips">
+            <span class="demo-label">Try:</span>
+            <button class="chip" data-url="https://github.com/expressjs/express">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              </svg>
+              Express.js
+            </button>
+            <button class="chip" data-url="https://github.com/tiangolo/fastapi">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              FastAPI
+            </button>
+            <button class="chip" data-url="https://github.com/facebook/react">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              React
+            </button>
+            <button class="chip" data-url="https://github.com/vitejs/vite">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              Vite
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pipeline Terminal -->
+    <section class="terminal-section hidden" id="terminalSection">
+      <div class="container">
+        <div class="terminal-card">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="terminal-title" id="terminalTitle">RepoMind Pipeline</span>
+            <span class="terminal-status" id="terminalStatus">Running...</span>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <!-- Steps appear here via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Panel (agent chat + file viewer) -->
+    <section class="result-section hidden" id="resultSection">
+      <div class="container">
+        <!-- Agent Header -->
+        <div class="agent-header" id="agentHeader">
+          <div class="agent-avatar">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <div class="agent-info">
+            <h2 class="agent-name" id="agentName">Expert Agent</h2>
+            <p class="agent-desc" id="agentDesc">Ready to answer questions</p>
+          </div>
+          <div class="agent-meta" id="agentMeta"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="chat" id="tabChat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            Chat
+          </button>
+          <button class="tab" data-tab="files" id="tabFiles">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+              <polyline points="13 2 13 9 20 9"></polyline>
+            </svg>
+            Generated Files
+          </button>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="panel" id="panelChat">
+          <div class="suggestions" id="suggestions">
+            <!-- Suggested questions from AI analysis -->
+          </div>
+          <div class="messages" id="messages">
+            <!-- Chat messages -->
+          </div>
+          <div class="chat-input-row">
+            <input
+              id="chatInput"
+              type="text"
+              class="chat-input"
+              placeholder="Ask anything about this repository..."
+            />
+            <button class="chat-send" id="chatSend">
+              <span>Send</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Files Panel -->
+        <div class="panel hidden" id="panelFiles">
+          <div class="files-layout">
+            <div class="files-sidebar" id="filesSidebar">
+              <!-- File list -->
+            </div>
+            <div class="files-viewer" id="filesViewer">
+              <div class="files-placeholder">← Select a file to view</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-section" id="howSection">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">STEP 01</div>
+            <div class="step-icon">01</div>
+            <h3>Fetch</h3>
+            <p>Reads README, source files, issues, and PRs from the GitHub API in parallel</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 02</div>
+            <div class="step-icon">02</div>
+            <h3>Analyze</h3>
+            <p>AI identifies domain, architecture patterns, key concepts, and common developer questions</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 03</div>
+            <div class="step-icon">03</div>
+            <h3>Generate</h3>
+            <p>Creates agent.yaml, SOUL.md, RULES.md, and 3 specialized skills using the gitagent standard</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 04</div>
+            <div class="step-icon">04</div>
+            <h3>Deploy</h3>
+            <p>Agent comes to life — chat with your expert in real time</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Powered by <a href="https://gitagent.sh" target="_blank">gitagent</a> + <a href="https://groq.com" target="_blank">Groq AI</a> ·
+          Free via <a href="https://github.com/marketplace/models" target="_blank">GitHub Models</a> ·
+          Open Source on <a href="https://github.com" target="_blank">GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
