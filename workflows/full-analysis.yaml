@@ -1,0 +1,37 @@
+name: full-analysis
+description: "Complete repository analysis pipeline — fetches repo, analyzes it, generates a gitagent, and explains the architecture"
+version: 1.0.0
+
+inputs:
+  - name: repo_url
+    type: string
+    required: true
+    description: "GitHub repository URL to analyze"
+
+steps:
+  - id: analyze
+    action: "Fetch and analyze the GitHub repository to understand its structure, tech stack, and architecture"
+    skill: analyze-repo
+    inputs:
+      url: ${{ inputs.repo_url }}
+    outputs: [analysis_result]
+
+  - id: generate
+    action: "Generate a complete gitagent agent definition based on the repository analysis"
+    skill: generate-agent
+    depends_on: [analyze]
+    inputs:
+      analysis: ${{ steps.analyze.outputs.analysis_result }}
+    outputs: [agent_files]
+
+  - id: explain
+    action: "Provide a deep-dive architecture explanation of the repository"
+    skill: explain-architecture
+    depends_on: [analyze]
+    inputs:
+      analysis: ${{ steps.analyze.outputs.analysis_result }}
+    outputs: [architecture_doc]
+
+error_handling:
+  on_failure: notify
+  message: "Pipeline failed — check if the repository URL is valid and accessible"

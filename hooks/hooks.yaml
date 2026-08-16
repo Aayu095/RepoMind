@@ -1,0 +1,8 @@
+hooks:
+  on_session_start:
+    - script: scripts/session-start.sh
+      description: "Initialize session — load knowledge context and check for GitHub API availability"
+
+  post_response:
+    - script: scripts/post-response.sh
+      description: "Log analysis results and update memory with any new repository insights"
