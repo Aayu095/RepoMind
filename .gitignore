@@ -1,0 +1,5 @@
+node_modules/
+.env
+.gitagent/
+backend/jobs/
+frontend/dist/
