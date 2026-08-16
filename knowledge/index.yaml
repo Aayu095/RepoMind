@@ -1,0 +1,11 @@
+documents:
+  - path: gitagent-standard.md
+    tags: [gitagent, specification, standard, agent-generation]
+    priority: high
+    always_load: true
+    description: "Complete reference for the gitagent v0.1.0 specification — required for generating valid agent definitions"
+
+  - path: common-patterns.md
+    tags: [architecture, patterns, frameworks, languages]
+    priority: medium
+    description: "Common repository architecture patterns and framework conventions — aids in accurate analysis"

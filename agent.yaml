@@ -1,0 +1,37 @@
+spec_version: "0.1.0"
+name: repomind
+version: 1.0.0
+description: "Turn any GitHub repository into an expert AI agent — auto-generates gitagent definitions from codebases"
+author: RepoMind Team
+license: MIT
+
+model:
+  preferred: claude-sonnet-4-5-20250929
+  fallback:
+    - gpt-4o
+    - gemini-2.0-flash
+  constraints:
+    temperature: 0.3
+    max_tokens: 8192
+
+skills:
+  - analyze-repo
+  - generate-agent
+  - explain-architecture
+  - debug-issues
+  - review-code
+
+runtime:
+  max_turns: 50
+  timeout: 300
+
+tags:
+  - hackathon
+  - repository-analysis
+  - agent-generation
+  - developer-tools
+  - meta-agent
+
+metadata:
+  category: "developer-tools"
+  tagline: "Clone a repo. Get an agent. Powered by gitagent."
