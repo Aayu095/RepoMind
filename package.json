@@ -1,0 +1,28 @@
+{
+  "name": "repomind",
+  "version": "1.0.0",
+  "description": "Turn any GitHub repository into an expert AI agent — auto-generates gitagent definitions from codebases",
+  "main": "demo.js",
+  "type": "module",
+  "scripts": {
+    "validate": "npx @open-gitagent/gitagent@latest validate",
+    "info": "npx @open-gitagent/gitagent@latest info",
+    "export:prompt": "npx @open-gitagent/gitagent@latest export -f system-prompt",
+    "export:claude": "npx @open-gitagent/gitagent@latest export -f claude-code",
+    "demo": "node demo.js",
+    "demo:express": "node demo.js \"Analyze https://github.com/expressjs/express and generate a gitagent for it\"",
+    "demo:react": "node demo.js \"Explain the architecture of https://github.com/facebook/react\"",
+    "demo:fastapi": "node demo.js \"Analyze https://github.com/tiangolo/fastapi and generate a gitagent for it\""
+  },
+  "keywords": [
+    "gitagent",
+    "ai-agent",
+    "repository-analysis",
+    "meta-agent"
+  ],
+  "author": "RepoMind Team",
+  "license": "MIT",
+  "dependencies": {
+    "gitclaw": "^1.3.3"
+  }
+}
